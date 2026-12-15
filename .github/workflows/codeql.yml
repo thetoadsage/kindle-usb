@@ -47,7 +47,7 @@ jobs:
           build-mode: ${{ matrix.mode }}
       - name: Build KindleUSB
         if: matrix.language == 'swift'
-        run: MTP_PREFIX="$(brew --prefix)" swift build --build-system native
+        run: MTP_PREFIX="$(brew --prefix)" swift build --build-system native --arch arm64
       - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           category: "/language:${{ matrix.language }}"
